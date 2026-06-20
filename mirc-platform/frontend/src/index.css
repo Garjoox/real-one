@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  min-height: 100vh;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-800 dark:bg-background-dark dark:text-slate-100 transition-colors duration-500;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-50 dark:bg-slate-900;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-secondary transition-colors;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    @apply px-7 py-3.5 bg-primary text-white rounded-xl hover:bg-primary-600 transition-all duration-300 font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/40 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply px-7 py-3.5 bg-secondary text-white rounded-xl hover:bg-secondary-600 transition-all duration-300 font-semibold shadow-lg shadow-secondary/20 hover:shadow-xl hover:shadow-secondary/40 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2;
+  }
+
+  .btn-accent {
+    @apply px-7 py-3.5 bg-accent text-slate-900 rounded-xl hover:bg-accent-400 transition-all duration-300 font-semibold shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/40 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2;
+  }
+  
+  .btn-outline {
+    @apply px-7 py-3.5 border-2 border-primary/20 text-primary dark:border-white/20 dark:text-white rounded-xl hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-white dark:hover:text-primary transition-all duration-300 font-semibold flex items-center justify-center gap-2;
+  }
+  
+  /* Cards & Glassmorphism */
+  .card {
+    @apply bg-white dark:bg-slate-800/60 rounded-2xl shadow-xl shadow-slate-100/50 dark:shadow-none backdrop-blur-md border border-slate-100 dark:border-slate-800/80 p-7 transition-all duration-300 hover:shadow-2xl hover:border-primary/20 hover:-translate-y-0.5;
+  }
+
+  .card-glass {
+    @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-xl border border-white/40 dark:border-slate-800/50 p-7 transition-all duration-300 hover:shadow-2xl;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-slate-600 dark:text-slate-400 mb-12 max-w-3xl font-normal leading-relaxed;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .hero-gradient {
+    @apply bg-gradient-to-br from-primary via-[#1F1E5E] to-secondary relative;
+  }
+
+  .glass-effect {
+    @apply bg-white/75 dark:bg-slate-950/75 backdrop-blur-md border border-white/20 dark:border-slate-800/40;
+  }
+
+  .stat-card {
+    @apply bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 rounded-2xl p-7 shadow-lg shadow-slate-100/50 dark:shadow-none hover:shadow-xl hover:border-primary/10 transition-all duration-300;
+  }
+
+  .feature-card {
+    @apply bg-white dark:bg-slate-800/40 rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-800/80 hover:shadow-2xl hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1;
+  }
+
+  .research-card {
+    @apply bg-white dark:bg-slate-800/50 rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800/80 hover:shadow-2xl transition-all duration-300;
+  }
+
+  .publication-card {
+    @apply bg-white dark:bg-slate-900/50 rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800/60 hover:shadow-2xl transition-all duration-300;
+  }
+
+  .team-card {
+    @apply bg-white dark:bg-slate-900/40 rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800/60 hover:shadow-2xl transition-all duration-300;
+  }
+
+  .news-card {
+    @apply bg-white dark:bg-slate-900/40 rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800/60 hover:shadow-2xl transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-5 py-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:bg-white dark:focus:bg-slate-950 transition-all duration-300 text-slate-800 dark:text-slate-100;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase inline-flex items-center gap-1;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300;
+  }
+
+  .badge-secondary {
+    @apply badge bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-secondary-300;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent/10 text-accent dark:bg-accent/25 dark:text-accent-300;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Somalia Map Styles */
+  .somalia-map-region {
+    @apply fill-slate-200 dark:fill-slate-800 stroke-white dark:stroke-slate-950 transition-all duration-300 cursor-pointer outline-none;
+    stroke-width: 1.5;
+  }
+
+  .somalia-map-region:hover {
+    @apply fill-secondary/40 dark:fill-secondary/30;
+    filter: drop-shadow(0px 0px 8px rgba(20, 181, 245, 0.5));
+  }
+
+  .somalia-map-region.active {
+    @apply fill-secondary dark:fill-secondary/80;
+  }
+
+  /* Animated Mesh Background */
+  .mesh-grid {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(45, 43, 127, 0.05) 0px, transparent 50%), 
+      radial-gradient(at 50% 0%, rgba(20, 181, 245, 0.05) 0px, transparent 50%), 
+      radial-gradient(at 100% 0%, rgba(76, 201, 240, 0.05) 0px, transparent 50%);
+  }
+
+  .dark .mesh-grid {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(45, 43, 127, 0.15) 0px, transparent 50%), 
+      radial-gradient(at 50% 0%, rgba(20, 181, 245, 0.1) 0px, transparent 50%), 
+      radial-gradient(at 100% 0%, rgba(76, 201, 240, 0.1) 0px, transparent 50%);
+  }
+}
